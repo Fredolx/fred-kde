@@ -86,7 +86,6 @@ modules:
         - mpv
         - syncplay
         - ddclient
-        - croc
         - steam-devices
         - podman-docker
         - markdownpart

@@ -67,7 +67,6 @@ modules:
         - strip-kargs
         - sshd
       disabled:
-        - plasmalogin
         - ModemManager
         - geoclue
     user:

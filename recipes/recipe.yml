@@ -17,11 +17,13 @@ modules:
 
   - type: kargs
     kargs:
-      - rd.driver.blacklist=nova_core
-      - modprobe.blacklist=nova_core
+      - rd.driver.blacklist=nouveau,nova_core
+      - modprobe.blacklist=nouveau,nova_core
+      # EAC
       - lockdown=integrity
       - iommu.passthrough=0
       - sysctl.kernel.kexec_load_disabled=1
+      - intel_iommu=on
 
   # Workaround: akonadi-server/-mysql %postun run `update-alternatives --remove akonadiserverrc`
   - type: script
@@ -60,6 +62,16 @@ modules:
     install:
       packages:
         - code
+
+  - type: dnf
+    repos:
+      files:
+        - adoptium.repo
+        - zerotier.repo
+    install:
+      packages:
+        - temurin-21-jdk
+        - zerotier-one
 
   - type: systemd
     system:
@@ -103,6 +115,11 @@ modules:
         - git
         - wl-clipboard
         - gitui
+        - git-lfs
+        - android-tools
+        - wireguard-tools
+        - fastfetch
+        - torbrowser-launcher
 
   # Dev tools
   - type: dnf
@@ -127,5 +144,23 @@ modules:
         - zip
         # Other:
         - sqlite-devel
+        - mingw64-gcc
+        - protobuf-compiler
+        - mingw64-gcc
+        - mingw32-gcc-c++
+        - mpv-devel
+        - perl-IPC-Cmd
+        - perl-FindBin
+        - perl-Text-Template
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
+
+  # Workaround: chunkah has no option to clamp file mtimes without changing its layer plan
+  # (https://github.com/coreos/chunkah/issues/160), and BlueBuild's chunkah driver doesn't
+  # normalize them, so files regenerated each build (initramfs...) get new layer digests.
+  # Keep this module LAST. Remove it once BlueBuild clamps mtimes when running chunkah. Check:
+  #   gh issue view 160 -R coreos/chunkah --json state,closedAt
+  #   gh api repos/blue-build/cli/contents/process/drivers/post_build/chunkah.rs -H "Accept: application/vnd.github.raw" | grep -n -i 'mtime\|SOURCE_DATE_EPOCH\|clamp'
+  - type: script
+    scripts:
+      - reset-mtimes.sh

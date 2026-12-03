@@ -50,13 +50,6 @@ modules:
 
   - type: dnf
     repos:
-      nonfree: rpmfusion
-    install:
-      packages:
-        - unrar
-
-  - type: dnf
-    repos:
       files:
         - https://packages.microsoft.com/yumrepos/vscode/config.repo
     install:
@@ -152,6 +145,14 @@ modules:
         - perl-IPC-Cmd
         - perl-FindBin
         - perl-Text-Template
+
+  # Keep at the end to not replace negativo17
+  - type: dnf
+    repos:
+      nonfree: rpmfusion
+    install:
+      packages:
+        - unrar
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
 

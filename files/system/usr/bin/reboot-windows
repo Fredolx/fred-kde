@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Reboot into Windows once, using the firmware's one-time boot setting (BootNext).
+# Usage: sudo reboot-windows
+
+set -euo pipefail
+
+num=$(efibootmgr | sed -n -E 's/^Boot([0-9A-Fa-f]{4})\*? +Windows Boot Manager.*/\1/p' | head -n 1)
+
+if [[ -z $num ]]; then
+  echo "error: no 'Windows Boot Manager' entry in the firmware boot list" >&2
+  exit 1
+fi
+
+efibootmgr --bootnext "$num" >/dev/null
+systemctl reboot

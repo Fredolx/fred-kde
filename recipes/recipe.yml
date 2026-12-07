@@ -138,10 +138,10 @@ modules:
         - zip
         # Other:
         - sqlite-devel
-        - mingw64-gcc
         - protobuf-compiler
         - mingw64-gcc
         - mingw32-gcc-c++
+        - mingw64-gcc-c++
         - mpv-devel
         - perl-IPC-Cmd
         - perl-FindBin

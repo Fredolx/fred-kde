@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Add a "Windows" entry to the GRUB menu and show the menu for 5 seconds.
+# Usage: sudo setup-windows-grub
+
+set -euo pipefail
+
+mount -o remount,rw /boot
+
+cat > /boot/grub2/custom.cfg <<'EOF'
+set timeout=5
+
+menuentry "Windows" --class windows {
+    insmod part_gpt
+    insmod fat
+    insmod search_fs_file
+    insmod chain
+    search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+    chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}
+EOF
+
+echo "Windows entry added to /boot/grub2/custom.cfg"

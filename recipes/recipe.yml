@@ -3,7 +3,7 @@
 name: fred-kde
 description: This is my personal OS image.
 base-image: ghcr.io/ublue-os/kinoite-main
-image-version: latest
+image-version: 45
 
 modules:
   - type: files

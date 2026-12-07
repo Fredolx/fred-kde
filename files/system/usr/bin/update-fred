@@ -1,2 +1,26 @@
 #!/usr/bin/env bash
-uv tool upgrade --all && cargo install-update -a && flatpak upgrade -y
+
+failed=()
+
+trap 'echo; echo "==> cancelled" >&2; exit 130' INT
+
+run() {
+  local name=$1
+  shift
+  if ! command -v "$1" >/dev/null 2>&1; then
+    echo "==> $name: skipped ($1 not found)"
+    return
+  fi
+  echo "==> $name"
+  "$@" || failed+=("$name")
+}
+
+run "uv tools" uv tool upgrade --all
+run "cargo binaries" cargo install-update -a
+run "flatpaks" flatpak upgrade -y
+
+if ((${#failed[@]})); then
+  echo "==> failed: ${failed[*]}" >&2
+  exit 1
+fi
+echo "==> all updates done"

@@ -6,24 +6,16 @@ After setup, it is recommended you update this README to describe your custom im
 
 ## Installation
 
-> [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
+> [!NOTE]
+> If you partition manually when installing Fedora Atomic, you need a separate `/boot` partition (ext4, at least 1 GiB), even on UEFI systems. You also need the usual EFI system partition mounted at `/boot/efi`.
 
-To rebase an existing atomic Fedora installation to the latest build:
+To switch an existing atomic Fedora installation to the latest build:
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
+- Switch to the image:
   ```
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/fredolx/fred-kde:latest
+  sudo bootc switch ghcr.io/fredolx/fred-kde:latest
   ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/fredolx/fred-kde:latest
-  ```
-- Reboot again to complete the installation
+- Reboot to complete the switch:
   ```
   systemctl reboot
   ```

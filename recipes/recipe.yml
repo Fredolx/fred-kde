@@ -101,6 +101,7 @@ modules:
         - mangohud
         - gh
         - 7zip
+        - unar
         - curl
         - wget
         - file
@@ -145,14 +146,6 @@ modules:
         - perl-IPC-Cmd
         - perl-FindBin
         - perl-Text-Template
-
-  # Keep at the end to not replace negativo17
-  - type: dnf
-    repos:
-      nonfree: rpmfusion
-    install:
-      packages:
-        - unrar
 
   - type: initramfs
 

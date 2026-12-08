@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Enroll ublue's kernel module signing key (NVIDIA driver) for Secure Boot.
+# Usage: sudo enroll-secure-boot-key
+
+set -euo pipefail
+
+KEY=/etc/pki/akmods/certs/akmods-ublue.der
+PASSWORD=universalblue
+
+mokutil --timeout -1
+printf '%s\n%s\n' "$PASSWORD" "$PASSWORD" | mokutil --import "$KEY"
+
+echo 'Reboot, choose "Enroll MOK", and enter the password "universalblue".'

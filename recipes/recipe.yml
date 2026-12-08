@@ -40,6 +40,8 @@ modules:
       packages:
         - plymouth
         - plasma-discover
+        - distrobox
+        - ublue-os-just
 
   - type: dnf
     group-install:
@@ -110,6 +112,7 @@ modules:
         - wl-clipboard
         - gitui
         - git-lfs
+        - kolourpaint
         - android-tools
         - wireguard-tools
         - fastfetch
